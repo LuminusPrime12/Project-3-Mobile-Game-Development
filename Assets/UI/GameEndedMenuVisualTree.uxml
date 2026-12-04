@@ -1,0 +1,6 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="Background" style="flex-grow: 1; align-items: center; justify-content: center; background-color: rgba(0, 0, 0, 0.706);">
+        <ui:Label text="Game Over" name="ResultLabel" style="font-size: 80px; -unity-font-style: bold; color: rgb(255, 255, 255); white-space: normal; padding-right: 40px; padding-left: 40px; -unity-text-align: upper-center;"/>
+        <ui:Label text="Tap to continue" name="ContinueLabel" style="font-size: 40px; color: rgb(106, 105, 105); margin-top: 60px;"/>
+    </ui:VisualElement>
+</ui:UXML>

@@ -15,20 +15,28 @@ public class GamePlayState : State
     {
         base.Enter();
         Debug.Log("STATE: Game Play");
+        _controller.Player.OnDied += HandlePlayerDied;
+        _controller.Player.OnReachedGoal += HandleReachedGoal;
+        _controller.Player.CanMove = true;
     }
 
     public override void Exit()
     {
         base.Exit();
+        _controller.Player.CanMove = false;
+        _controller.Player.OnDied -= HandlePlayerDied;
+        _controller.Player.OnReachedGoal -= HandleReachedGoal;
     }
 
-    public override void FixedTick()
+    private void HandlePlayerDied()
     {
-        base.FixedTick();
+        _controller.PlayerWon = false;
+        _stateMachine.ChangeState(_stateMachine.EndedState);
     }
 
-    public override void Tick()
+    private void HandleReachedGoal()
     {
-        base.Tick();
+        _controller.PlayerWon = true;
+        _stateMachine.ChangeState(_stateMachine.EndedState);
     }
 }
