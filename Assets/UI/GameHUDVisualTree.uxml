@@ -1,4 +1,14 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:Template name="GameEndedMenuVisualTree" src="project://database/Assets/UI/GameEndedMenuVisualTree.uxml?fileID=9197481963319205126&amp;guid=df68477783945f943a9b224689ce98b4&amp;type=3#GameEndedMenuVisualTree"/>
+    <ui:VisualElement name="TopBar" style="flex-grow: 1; position: absolute; left: 0; top: 0; right: 0; flex-direction: row; align-items: center; justify-content: space-between; margin-top: 0; margin-right: 0; margin-left: 0; padding-top: 80px; padding-right: 40px; padding-left: 40px; width: 100%;">
+        <ui:VisualElement name="TimerGroup" style="flex-grow: 0; flex-direction: row; align-items: center;">
+            <ui:VisualElement name="TimerIcon" style="flex-grow: 0; width: 64px; height: 64px; background-image: url(&quot;project://database/Assets/Art/Clock.aseprite?fileID=-2976718291668500973&amp;guid=d545901250fed1044851af1db36c3648&amp;type=3#Clock&quot;); -unity-background-scale-mode: scale-to-fit; flex-shrink: 0;"/>
+            <ui:Label text="0.00" name="TimerLabel" style="font-size: 50px; margin-left: 12px; -unity-font-style: bold; color: rgb(255, 255, 255);"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="AttemptsGroup" style="flex-grow: 0; flex-direction: row; align-items: center;">
+            <ui:VisualElement name="AttemptsIcon" style="flex-grow: 0; width: 64px; height: 64px; background-image: url(&quot;project://database/Assets/Art/Skull.aseprite?fileID=7758547269928881194&amp;guid=9d73d2b01cc1643408a766f8c009bc70&amp;type=3#Skull&quot;); flex-shrink: 0;"/>
+            <ui:Label text="0" name="AttemptsLabel" style="font-size: 50px; margin-left: 12px; -unity-font-style: bold; color: rgb(255, 255, 255);"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
     <ui:Instance template="GameEndedMenuVisualTree" name="GameEndedMenuVisualTree" style="flex-grow: 1;"/>
 </ui:UXML>

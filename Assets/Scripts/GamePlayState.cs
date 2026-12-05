@@ -28,6 +28,11 @@ public class GamePlayState : State
         _controller.Player.OnReachedGoal -= HandleReachedGoal;
     }
 
+    public override void Tick()
+    {
+        base.Tick();
+        _controller.HUD.SetTimer(StateDuration);
+    }
     private void HandlePlayerDied()
     {
         _controller.PlayerWon = false;
@@ -37,6 +42,7 @@ public class GamePlayState : State
     private void HandleReachedGoal()
     {
         _controller.PlayerWon = true;
+        _controller.RunTime = StateDuration;
         _stateMachine.ChangeState(_stateMachine.EndedState);
     }
 }

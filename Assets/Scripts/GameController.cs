@@ -16,7 +16,7 @@ public class GameController : MonoBehaviour
 
     // set by GamePlayState, read by GameEndedState
     public bool PlayerWon { get; set; }
-
+    public float RunTime { get; set; }
     public void ReloadLevel()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);

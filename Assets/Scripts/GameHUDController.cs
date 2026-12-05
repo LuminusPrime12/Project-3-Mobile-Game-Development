@@ -6,12 +6,17 @@ public class GameHUDController : MonoBehaviour
 {
     private VisualElement _gameEndedMenu;
     private Label _resultLabel;
+    private Label _timerLabel;
+    private Label _attemptsLabel;
 
-    private void Awake()
+    private void OnEnable()
     {
         VisualElement root = GetComponent<UIDocument>().rootVisualElement;
+
         _gameEndedMenu = root.Q("GameEndedMenuVisualTree");
-        _resultLabel = _gameEndedMenu.Q<Label>("ResultLabel");
+        _resultLabel = root.Q<Label>("ResultLabel");
+        _timerLabel = root.Q<Label>("TimerLabel");
+        _attemptsLabel = root.Q<Label>("AttemptsLabel");
     }
 
     private void Start()
@@ -28,5 +33,15 @@ public class GameHUDController : MonoBehaviour
     {
         _resultLabel.text = won ? "Universe Escaped!" : "Game Over";
         _gameEndedMenu.style.display = DisplayStyle.Flex;
+    }
+
+    public void SetTimer(float seconds)
+    {
+        _timerLabel.text = seconds.ToString("0.00");
+    }
+
+    public void SetDeaths(int deaths)
+    {
+        _attemptsLabel.text = deaths.ToString();
     }
 }

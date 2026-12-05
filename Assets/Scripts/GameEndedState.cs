@@ -18,6 +18,26 @@ public class GameEndedState : State
         base.Enter();
         Debug.Log(_controller.PlayerWon ? "STATE: Game Ended - WIN" : "STATE: Game Ended - LOSE");
         _controller.HUD.DisplayGameEndedMenu(_controller.PlayerWon);
+
+        SaveData save = SaveManager.Instance.ActiveSaveData;
+
+        if (_controller.PlayerWon)
+        {
+            save.Wins++;
+
+            if (save.BestTime <= 0f || _controller.RunTime < save.BestTime)
+            {
+                save.BestTime = _controller.RunTime;
+                Debug.Log("NEW BEST TIME: " + save.BestTime.ToString("0.00") + "s");
+            }
+        }
+        else
+        {
+            save.Deaths++;
+            _controller.HUD.SetDeaths(save.Deaths); // skull number ticks up the moment you die
+        }
+
+        SaveManager.Instance.Save();
     }
 
     public override void Tick()

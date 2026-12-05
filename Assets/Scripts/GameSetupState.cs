@@ -15,6 +15,11 @@ public class GameSetupState : State
     {
         base.Enter();
         Debug.Log("STATE: Game Setup");
+        SaveData save = SaveManager.Instance.ActiveSaveData;
+        save.Attempts++;
+        SaveManager.Instance.Save();
+        _controller.HUD.SetDeaths(save.Deaths);
+        Debug.Log("Attempt #" + save.Attempts + " | Best time: " + save.BestTime);
         Debug.Log("Load save data, spawn the robot, build the level");
     }
 
