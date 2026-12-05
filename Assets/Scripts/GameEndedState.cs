@@ -16,12 +16,22 @@ public class GameEndedState : State
     public override void Enter()
     {
         base.Enter();
-        Debug.Log(_controller.PlayerWon ? "STATE: Game Ended - WIN" : "STATE: Game Ended - LOSE");
-        _controller.HUD.DisplayGameEndedMenu(_controller.PlayerWon);
+        Debug.Log("STATE: Game Ended - " + (_controller.PlayerWon ? "WIN" : "LOSE"));
 
         SaveData save = SaveManager.Instance.ActiveSaveData;
+        string message;
 
-        if (_controller.PlayerWon)
+        if (!_controller.PlayerWon)
+        {
+            save.Deaths++;
+            _controller.HUD.SetDeaths(save.Deaths);
+            message = "Game Over";
+        }
+        else if (!_controller.IsFinalLevel)
+        {
+            message = "Universe Escaped!";
+        }
+        else
         {
             save.Wins++;
 
@@ -30,21 +40,33 @@ public class GameEndedState : State
                 save.BestTime = _controller.RunTime;
                 Debug.Log("NEW BEST TIME: " + save.BestTime.ToString("0.00") + "s");
             }
-        }
-        else
-        {
-            save.Deaths++;
-            _controller.HUD.SetDeaths(save.Deaths); // skull number ticks up the moment you die
+
+            message = "All Universes Escaped!";
         }
 
         SaveManager.Instance.Save();
+        _controller.HUD.DisplayGameEndedMenu(message);
     }
 
     public override void Tick()
     {
         base.Tick();
-        // tap anywhere to try again
-        if (StateDuration >= InputDelay && _controller.Input.TapStartedThisFrame)
+
+        if (StateDuration < InputDelay || !_controller.Input.TapStartedThisFrame)
+            return;
+
+        if (!_controller.PlayerWon)
+        {
             _controller.ReloadLevel();
+        }
+        else if (!_controller.IsFinalLevel)
+        {
+            _controller.LoadNextLevel();
+        }
+        else
+        {
+            GameController.ResetRun();
+            _controller.LoadMainMenu();
+        }
     }
 }

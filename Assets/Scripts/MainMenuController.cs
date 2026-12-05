@@ -20,7 +20,7 @@ public class MainMenuController : MonoBehaviour
         _resetButton = root.Q<Button>("ResetButton");
         _quitButton = root.Q<Button>("QuitButton");
         _bestTimeLabel = root.Q<Label>("BestTimeLabel");
-        _attemptsLabel = root.Q<Label>("AttemptsLabel");
+        _attemptsLabel = root.Q<Label>("DeathsLabel");
 
         _playButton.clicked += OnPlayClicked;
         _resetButton.clicked += OnResetClicked;
@@ -50,6 +50,7 @@ public class MainMenuController : MonoBehaviour
 
     private void OnPlayClicked()
     {
+        GameController.ResetRun();
         SceneManager.LoadScene(_gameSceneName);
     }
 

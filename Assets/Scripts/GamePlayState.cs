@@ -15,24 +15,36 @@ public class GamePlayState : State
     {
         base.Enter();
         Debug.Log("STATE: Game Play");
+
         _controller.Player.OnDied += HandlePlayerDied;
         _controller.Player.OnReachedGoal += HandleReachedGoal;
+        _controller.HUD.PauseClicked += HandlePauseClicked;
+
+        _controller.HUD.SetPauseButtonVisible(true);
         _controller.Player.CanMove = true;
     }
 
     public override void Exit()
     {
         base.Exit();
+
         _controller.Player.CanMove = false;
+        _controller.HUD.SetPauseButtonVisible(false);
+
         _controller.Player.OnDied -= HandlePlayerDied;
         _controller.Player.OnReachedGoal -= HandleReachedGoal;
+        _controller.HUD.PauseClicked -= HandlePauseClicked;
     }
 
     public override void Tick()
     {
         base.Tick();
-        _controller.HUD.SetTimer(StateDuration);
+
+        // Timer is on the controller, so pausing/resuming doesn't reset it
+        _controller.RunTime += Time.deltaTime;
+        _controller.HUD.SetTimer(_controller.RunTime);
     }
+
     private void HandlePlayerDied()
     {
         _controller.PlayerWon = false;
@@ -42,7 +54,11 @@ public class GamePlayState : State
     private void HandleReachedGoal()
     {
         _controller.PlayerWon = true;
-        _controller.RunTime = StateDuration;
         _stateMachine.ChangeState(_stateMachine.EndedState);
+    }
+
+    private void HandlePauseClicked()
+    {
+        _stateMachine.ChangeState(_stateMachine.PausedState);
     }
 }

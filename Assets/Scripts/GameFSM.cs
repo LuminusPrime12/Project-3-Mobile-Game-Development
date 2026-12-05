@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using UnityEngine;
 
 [RequireComponent(typeof(GameController))]
@@ -8,7 +9,7 @@ public class GameFSM : StateMachineMB
     public GameSetupState SetupState { get; private set; }
     public GamePlayState PlayState { get; private set; }
     public GameEndedState EndedState { get; private set; }
-
+    public GamePausedState PausedState { get; private set; }
 
     private void Awake()
     {
@@ -17,6 +18,7 @@ public class GameFSM : StateMachineMB
         SetupState = new GameSetupState(this, _controller);
         PlayState = new GamePlayState(this, _controller);
         EndedState = new GameEndedState(this, _controller);
+        PausedState = new GamePausedState(this, _controller);
     }
 
     private void Start()
