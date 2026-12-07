@@ -110,7 +110,6 @@ public class GameHUDController : MonoBehaviour
     {
         menu.style.opacity = 0f;
         menu.style.display = DisplayStyle.Flex;
-                                                  // Next UI update, go to fully visible - the transition animates 0 -> 1
         menu.schedule.Execute(() => menu.style.opacity = 1f).StartingIn(1);
     }
 
