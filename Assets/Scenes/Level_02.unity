@@ -1245,7 +1245,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelMusic
   _track: {fileID: 8300000, guid: 593f8b881e7758a44a122d6659cf0ca5, type: 3}
-  _volume: 0.3
+  _volume: 0.1
 --- !u!4 &353592130
 Transform:
   m_ObjectHideFlags: 0
