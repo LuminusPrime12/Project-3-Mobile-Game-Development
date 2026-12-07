@@ -12,11 +12,16 @@ public class GameController : MonoBehaviour
     [SerializeField] private string _mainMenuSceneName = "MainMenu";
     [Tooltip("Scene to load after escaping this one. Leave EMPTY on the final level.")]
     [SerializeField] private string _nextLevelSceneName = "";
+
+    [Header("Audio")]
+    [SerializeField] private AudioClip _levelWinSound;
+    [SerializeField] private AudioClip _finalWinSound;
+    public AudioClip LevelWinSound => _levelWinSound;
+    public AudioClip FinalWinSound => _finalWinSound;
     public InputBroadcaster Input => _input;
     public PlayerRunner Player => _player;
     public GameHUDController HUD => _hud;
 
-    // set by GamePlayState, read by GameEndedState
     public bool PlayerWon { get; set; }
     private static float s_runTime;
     public float RunTime { get => s_runTime; set => s_runTime = value; }

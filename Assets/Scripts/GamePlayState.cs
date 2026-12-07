@@ -34,6 +34,7 @@ public class GamePlayState : State
         _controller.Player.OnDied -= HandlePlayerDied;
         _controller.Player.OnReachedGoal -= HandleReachedGoal;
         _controller.HUD.PauseClicked -= HandlePauseClicked;
+        _controller.HUD.SetPowerUp(PowerUpType.None, 0f);
     }
 
     public override void Tick()
@@ -43,6 +44,9 @@ public class GamePlayState : State
         // Timer is on the controller, so pausing/resuming doesn't reset it
         _controller.RunTime += Time.deltaTime;
         _controller.HUD.SetTimer(_controller.RunTime);
+        PlayerPowerUps powerUps = _controller.Player.PowerUps;
+        if (powerUps != null)
+            _controller.HUD.SetPowerUp(powerUps.Current, powerUps.TimeLeft);
     }
 
     private void HandlePlayerDied()

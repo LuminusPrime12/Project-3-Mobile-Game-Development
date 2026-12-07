@@ -5,6 +5,7 @@ using UnityEngine.UIElements;
 public class MainMenuController : MonoBehaviour
 {
     [SerializeField] private string _gameSceneName = "GameLevel";
+    [SerializeField] private AudioClip _clickSound;
 
     private Button _playButton;
     private Button _resetButton;
@@ -26,7 +27,7 @@ public class MainMenuController : MonoBehaviour
         _resetButton.clicked += OnResetClicked;
         _quitButton.clicked += OnQuitClicked;
 
-        RefreshStats(); // load save data
+        RefreshStats();
     }
 
     private void OnDisable()
@@ -38,7 +39,6 @@ public class MainMenuController : MonoBehaviour
 
     private void RefreshStats()
     {
-        // First use of SaveManager.Instance creates it and loads the file
         SaveData save = SaveManager.Instance.ActiveSaveData;
 
         _bestTimeLabel.text = save.BestTime > 0f
@@ -50,6 +50,7 @@ public class MainMenuController : MonoBehaviour
 
     private void OnPlayClicked()
     {
+        AudioHelper.PlayClip2D(_clickSound);
         GameController.ResetRun();
         SceneManager.LoadScene(_gameSceneName);
     }
@@ -57,14 +58,14 @@ public class MainMenuController : MonoBehaviour
     private void OnResetClicked()
     {
         SaveManager.Instance.ResetSave();
-        RefreshStats(); // update the labels so I can see it worked
+        RefreshStats();
     }
 
     private void OnQuitClicked()
     {
         Application.Quit();
 #if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false; // stop Play mode in the editor
+        UnityEditor.EditorApplication.isPlaying = false;
 #endif
     }
 }

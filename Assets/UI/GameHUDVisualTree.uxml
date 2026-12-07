@@ -12,6 +12,10 @@
             <ui:Label text="0" name="AttemptsLabel" style="font-size: 50px; margin-left: 12px; -unity-font-style: bold; color: rgb(255, 255, 255);"/>
         </ui:VisualElement>
     </ui:VisualElement>
-    <ui:Instance template="GameEndedMenuVisualTree" name="GameEndedMenuVisualTree" style="flex-grow: 1;"/>
-    <ui:Instance template="PauseMenuVisualTree" name="PauseMenuVisualTree" style="left: 0; top: 0; right: 0; bottom: 0; position: absolute;"/>
+    <ui:VisualElement name="PowerUpGroup" style="flex-grow: 1; position: absolute; left: 40px; top: 200px; flex-direction: row; align-items: center;">
+        <ui:VisualElement name="PowerUpIcon" style="flex-grow: 0; width: 64px; height: 64px; flex-shrink: 0; -unity-background-scale-mode: scale-to-fit;"/>
+        <ui:Label text="10" name="PowerUpTimeLabel" style="font-size: 50px; -unity-font-style: bold; color: rgb(255, 255, 255); margin-left: 12px;"/>
+    </ui:VisualElement>
+    <ui:Instance template="GameEndedMenuVisualTree" name="GameEndedMenuVisualTree" style="flex-grow: 1; transition-property: opacity; transition-duration: 0.3s; transition-timing-function: ease-out;"/>
+    <ui:Instance template="PauseMenuVisualTree" name="PauseMenuVisualTree" style="left: 0; top: 0; right: 0; bottom: 0; position: absolute; transition-property: opacity; transition-duration: 0.3s; transition-timing-function: ease-out;"/>
 </ui:UXML>

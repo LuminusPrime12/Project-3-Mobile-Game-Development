@@ -29,10 +29,12 @@ public class GameEndedState : State
         }
         else if (!_controller.IsFinalLevel)
         {
+            AudioHelper.PlayClip2D(_controller.LevelWinSound);
             message = "Universe Escaped!";
         }
         else
         {
+            LevelMusic.PlayTrack(_controller.FinalWinSound);
             save.Wins++;
 
             if (save.BestTime <= 0f || _controller.RunTime < save.BestTime)

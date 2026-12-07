@@ -16,10 +16,10 @@ public abstract class StateMachineMB : MonoBehaviour
     private void ChangeStateSequence(State newState)
     {
         _inTransition = true;
-        CurrentState?.Exit();          // finish the old state
+        CurrentState?.Exit();
         StoreStateAsPrevious(newState);
         CurrentState = newState;
-        CurrentState?.Enter();         // start the new one
+        CurrentState?.Enter();
         _inTransition = false;
     }
 

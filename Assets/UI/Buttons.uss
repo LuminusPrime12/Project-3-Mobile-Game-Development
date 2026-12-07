@@ -1,0 +1,12 @@
+:root {
+}
+
+Button {
+    transition-duration: 0.1s;
+    transition-timing-function: ease-out;
+}
+
+Button:active {
+    scale: 0.92 0.92;
+    background-color: rgb(87, 87, 87);
+}
