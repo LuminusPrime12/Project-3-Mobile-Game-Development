@@ -2347,7 +2347,7 @@ PrefabInstance:
     - target: {fileID: 8269930256190869628, guid: a042f07dcd89cfc4d8131755f5677fc0, type: 3}
       propertyPath: _deathEffect
       value: 
-      objectReference: {fileID: 1227675759331791912, guid: a042f07dcd89cfc4d8131755f5677fc0, type: 3}
+      objectReference: {fileID: 6646687214532224973, guid: fd8d3350e217f404395e48a17249d21c, type: 3}
     - target: {fileID: 8269930256190869628, guid: a042f07dcd89cfc4d8131755f5677fc0, type: 3}
       propertyPath: _teleportSound
       value: 
